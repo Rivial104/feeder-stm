@@ -3,6 +3,7 @@
 #include <Arduino.h>
 
 #include "DTO.hpp"
+#include "protocol.hpp"
 
 class Parser
 {
@@ -20,10 +21,12 @@ public:
 private:
 
     void update();
-    bool is_state(char* msg);
+    Message decode(char *msg);
 
-    State get_state(char* msg);
-    Command get_command(char* msg);
+    State get_state(Message msg);
+    Command get_command(Message msg);
 
     HardwareSerial _uart;
+
+    Message msg;
 };
