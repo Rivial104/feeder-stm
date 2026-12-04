@@ -8,15 +8,36 @@
 #define IN3 PA2
 #define IN4 PA3
 
+#define TX1 PA9
+#define RX1 PA10
+
+#define SEN1 PA6
+#define SEN2 PA7
+#define SEN3 PB0
+#define SEN4 PB1
+
 static constexpr int resolution = 2048;
 
 Stepper stp(resolution, IN1, IN2, IN3, IN4);
+HardwareSerial Serial2(RX1, TX1);
 
 void setup() {
-  Serial.begin(57200);
+  // Initialize Debugging Serial 
+  Serial.begin(57600);
+
+  // Initialize Raspi Serial
+  Serial2.begin(57600);
+
+  // Initialize sensors ADCs
+
+
+  // Initialize stepper configuration
+  stp.setSpeed(10);
+
+  // Initialize Debug LED
   pinMode(LED, OUTPUT);
 
-  stp.setSpeed(10);
+
 }
 
 void loop() {
