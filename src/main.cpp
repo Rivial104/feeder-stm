@@ -24,16 +24,17 @@
 #define SEN3 PB0
 #define SEN4 PB1
 
-// OTHER CONSTS
+// OTHER CONSTANTS
 #define FEEDING_NUMS 3
 #define COMMAND_PARAMS 4
+#define MESSAGE_SIZE 24 // in Bytes
 
 static constexpr int resolution = 2048;
 
 Stepper stp(resolution, IN1, IN2, IN3, IN4);
 HardwareSerial Serial2(RX1, TX1);
 
-// Time in format HH:MM:SS with European notation (21:37:00)
+// Time in format HH:MM:SS with European notation (i.e. 21:37:00)
 struct Time
 {
   int hour, minute, second;
@@ -41,28 +42,47 @@ struct Time
 
 struct State 
 {
-  // Logic machine state
+  // Logic state machine
   LogicState lstate;
 
   // Stepper
-  float revolution;
   Time feeding_times[FEEDING_NUMS];
+  float revolution;
 
   //Sensors
   int capacity;
 } state;
+
+
+// Message is general data-stucture for communication between STM and Raspi. It could be either State message from STM or Command message from Raspi.
+/*
+TRANSMISSION PROTOCOL
+
+[TIME | TYPE | DATA | EOM]
+
+TIME
+[int,int,int] - 6B
+
+TYPE 
+[int] - 2B
+
+DATA 
+[int,int,int,int,float] - at least 12B
+
+EOM - END OF MESSAGE - 1B
+
+*/
 
 struct Message
 {
   Time raspi_time; // Real time received from Raspi clock
 
   int message_type;
-  State state;
+  char data[MESSAGE_SIZE]; 
 
 } msg;
 
 // Commands allow to change State (angle of revolution or feeding time) or commit an Action (spin motor)
-
 enum class Command : uint8_t
 {
    STOP = 0,
@@ -72,19 +92,21 @@ enum class Command : uint8_t
    EOE = 4
 };
 
+// StateMachine of the STM programme
 enum class LogicState : uint8_t
 {
   WAITING_FOR_FEEDING = 0,
   FEEDING = 1,
-  EMPTY = 2
+  EMPTY = 2, 
+  NO_HB = 3,
+  EOE = 4
 };
 
 struct CommandMessage
 {
   unsigned long timestamp;
   uint8_t command_type;
-  double params[COMMAND_PARAMS];
-
+  float params[COMMAND_PARAMS];
 } cmd;
 
 
@@ -103,22 +125,17 @@ void setup() {
 }
 
 void loop() {
-  // Serial.print("Elo, ja swiece\n");
-  // digitalWrite(LED, !digitalRead(LED));
+  // Update State
 
-  // Recieve Data from Raspi (update timestamp)
+  // Recieve Message from Raspi (update Time)
 
+  // Decode Message
+  
+  // Do Action
 
-  Serial.println("Do przoda");
-  delay(5000); 
-  stp.step(resolution);
+  // Check LogicState
 
-    Serial.println("Do tylca");
-  delay(5000); 
-  stp.step(-resolution);
-
-
-  // Send Data to Raspi
+  // Send State to Raspi
 
 }
 
