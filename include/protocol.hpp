@@ -20,7 +20,7 @@
 [int] - 2B
 
 //> DATA 
-[int,int,int,int,float] - at least 12B
+[int,int,int,int,float] -  12B
 
 //> EOM - END OF MESSAGE
 [char] - 1B
@@ -34,4 +34,19 @@ struct Message
   int message_type;
   char data[MESSAGE_SIZE]; 
 
-} msg;
+};
+
+enum class MessageData : u_int16_t
+{
+    HOURS = 0,
+    MINUTES = 1,
+    SECONDS = 2,
+    TYPE = 3,
+    DATA1 = 4,
+    DATA2 = 5,
+    DATA3 = 6,
+    DATA4 = 7,
+    DATA5 = 8,
+    DATA6 = 9,
+    EOM = 10
+};

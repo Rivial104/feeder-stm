@@ -23,10 +23,11 @@ private:
     void update();
     Message decode(char *msg);
 
-    State get_state(Message msg);
-    Command get_command(Message msg);
+    State get_state(Message *msg);
+    Command get_command(Message *msg);
 
     HardwareSerial _uart;
 
-    Message msg;
+    Message _msg;
+    Message _last_msg;
 };

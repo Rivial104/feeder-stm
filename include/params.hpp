@@ -28,4 +28,4 @@
 // OTHER CONSTANTS
 #define FEEDING_NUMS 3
 #define COMMAND_PARAMS 4
-#define MESSAGE_SIZE 24 // in Bytes
+#define MESSAGE_SIZE 21 // in Bytes
