@@ -1,6 +1,6 @@
 #pragma once
 
-#include "params.hpp"
+#include "params.h"
 
 // Time in format HH:MM:SS with European notation (i.e. 21:37:00)
 struct Time
@@ -20,15 +20,23 @@ struct Command
 // Commands allow to change State (angle of revolution or feeding time) or commit an Action (spin motor)
 enum class CommandType : int
 {
-   STOP = 0,
-   SPIN = 1,
-   CHANGE_REV = 2,
-   CHANGE_TIME = 3,
-   EOE = 4
+   STOP = 10,
+   SPIN = 11,
+   CHANGE_REV = 12,
+   CHANGE_TIME = 13,
+   EOE = 14
+};
+
+enum class FeedingTime : int
+{
+  MORNING = 1,
+  MIDDAY = 2,
+  AFTERNOON = 3,
+  EOE = 4
 };
 
 // StateMachine of the STM programme
-enum class LogicState
+enum class LogicState : int
 {
   WAITING_FOR_FEEDING = 0,
   FEEDING = 1,

@@ -2,9 +2,9 @@
 
 #include <Arduino.h>
 
-#include "DTO.hpp"
-#include "protocol.hpp"
-#include "state.hpp"
+#include "DTO.h"
+#include "protocol.h"
+#include "state.h"
 
 class Parser
 {

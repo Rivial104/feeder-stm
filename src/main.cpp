@@ -1,9 +1,9 @@
 #include <Arduino.h>
 #include <Stepper.h>
 
-#include "params.hpp"
-#include "parser.hpp"
-#include "state.hpp"
+#include "params.h"
+#include "parser.h"
+#include "state.h"
 
 
 // Initialize global Hardware Objects
@@ -14,6 +14,27 @@ HardwareSerial rpi_serial(RX1, TX1);
 Parser parser(rpi_serial);
 State state;
 Command cmd;
+
+char mock_msg_from_raspi[MESSAGE_SIZE] = 
+{
+  // HH::MM::SS
+  '12', '23','34',  
+  // Command Message - CHANGE_TIME          
+  '11',                       
+  // MORNING feeeding set to 08:00:00
+  '1', '8', '0', '0', '<FLT_MAX>', 
+  // EOM
+  '#'                         
+};
+
+char mock_msg_from_stm[MESSAGE_SIZE] = 
+{
+  '12', '23','34',            // HH::MM::SS - updated STM clock
+  '1',                        // Status Message
+  '0',                        // WAITING_FOR_FEEDING
+  '0', '0', '0', '0.0',       // MORNING feeeding to 
+  '#'                         // EOM
+}; 
 
 void setup() {
   // Initialize Debugging Serial 

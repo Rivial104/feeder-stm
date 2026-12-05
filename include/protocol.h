@@ -1,7 +1,7 @@
 #pragma once
 
-#include "params.hpp"
-#include "DTO.hpp"
+#include "params.h"
+#include "DTO.h"
 
 /*
 //> Message is general data-stucture for communication between STM and Raspi. 
@@ -31,22 +31,22 @@ struct Message
 {
   Time raspi_time; // Real time received from Raspi clock
 
-  int message_type; // 10 - command; 20 - status
+  int message_type; // 1 - Status, [10-13] - Command
   char data[DATA_SIZE]; 
 
 };
 
 enum class MessageData : int
 {
-    HOURS = 0,
-    MINUTES = 1,
-    SECONDS = 2,
-    TYPE = 3,
-    DATA1 = 4,
-    DATA2 = 5,
-    DATA3 = 6,
-    DATA4 = 7,
-    DATA5 = 8,
-    DATA6 = 9,
-    EOM = 10
+  HOURS = 0,
+  MINUTES = 1,
+  SECONDS = 2,
+  TYPE = 3,
+  DATA1 = 4,
+  DATA2 = 5,
+  DATA3 = 6,
+  DATA4 = 7,
+  DATA5 = 8,
+  DATA6 = 9,
+  EOM = 10
 };
