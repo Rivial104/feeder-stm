@@ -6,17 +6,19 @@
 struct Time
 {
   int hour, minute, second;
-} time;
+};
 
-struct CommandMessage
+// 
+// CommaCommand type = 10
+struct Command
 {
   unsigned long timestamp;
-  uint8_t command_type;
+  CommandType command_type;
   float params[COMMAND_PARAMS];
-} cmd;
+};
 
 // Commands allow to change State (angle of revolution or feeding time) or commit an Action (spin motor)
-enum class Command : uint8_t
+enum class CommandType : int
 {
    STOP = 0,
    SPIN = 1,
@@ -26,7 +28,7 @@ enum class Command : uint8_t
 };
 
 // StateMachine of the STM programme
-enum class LogicState : uint8_t
+enum class LogicState
 {
   WAITING_FOR_FEEDING = 0,
   FEEDING = 1,

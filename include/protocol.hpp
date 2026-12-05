@@ -31,7 +31,7 @@ struct Message
 {
   Time raspi_time; // Real time received from Raspi clock
 
-  int message_type;
+  int message_type; // 10 - command; 20 - status
   char data[DATA_SIZE]; 
 
 };

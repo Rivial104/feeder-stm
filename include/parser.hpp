@@ -4,6 +4,7 @@
 
 #include "DTO.hpp"
 #include "protocol.hpp"
+#include "state.hpp"
 
 class Parser
 {
@@ -18,9 +19,10 @@ public:
         _uart.end();
     }
   
-private:
-
     void update();
+    int check_msg();
+
+private:
     Message decode(char *msg);
 
     State get_state(Message *msg);

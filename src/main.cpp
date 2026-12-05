@@ -13,6 +13,7 @@ HardwareSerial rpi_serial(RX1, TX1);
 // Initialize custom Objects
 Parser parser(rpi_serial);
 State state;
+Command cmd;
 
 void setup() {
   // Initialize Debugging Serial 
@@ -28,6 +29,7 @@ void setup() {
 void loop() {
   // Recieve Message from Raspi
   parser.update();
+  parser.check_msg();
 
   // Update State 
   state.update();
