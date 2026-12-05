@@ -3,41 +3,38 @@
 #include <stdint.h>
 
 #include "application/params.h"
+#include "message_types.h"
+#include "clock/time.h"
 
-struct StateData
+struct StatePayload
 {
-    uint8_t logic_state;
-    uint32_t feeding_times[FEEDING_NUM];
+    LogicState logic_state;
+    Time feeding_times[FEEDING_NUM];
     float revolutions;
     float distances[SENSOR_NUM];
     uint8_t capacity;
 };
 
 
-struct CommandSetRevolution
+struct SetRevolutionPayload
 {
     float revolution;
 };
 
-struct CommandSetFeedingTime
+struct SetFeedingTimePayload
 {
-    uint32_t feeding_times[FEEDING_NUM];
+    Time feeding_times[FEEDING_NUM];
 };
 
-struct CommandSpinMotor
+struct SpinMotorPayload
 {
     uint8_t direction;
     uint32_t duration;
 };
 
 
-struct TimeSync
+struct AckPayload
 {
-    uint32_t time;
-};
-
-
-struct AckData
-{
-    uint8_t data_sent;
+    uint16_t sequence;
+    MessageType ack_type;
 };
