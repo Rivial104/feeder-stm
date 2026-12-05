@@ -29,3 +29,4 @@
 #define FEEDING_NUMS 3
 #define COMMAND_PARAMS 4
 #define MESSAGE_SIZE 21 // in Bytes
+#define DATA_SIZE 12

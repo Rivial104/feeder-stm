@@ -9,7 +9,7 @@
 //> It could be either State message from STM or Command message from Raspi.
 //
 
-//> TRANSMISSION PROTOCOL
+//> TRANSMISSION PROTOCOL FRAME
 
 [TIME | TYPE | DATA | EOM]
 
@@ -32,11 +32,11 @@ struct Message
   Time raspi_time; // Real time received from Raspi clock
 
   int message_type;
-  char data[MESSAGE_SIZE]; 
+  char data[DATA_SIZE]; 
 
 };
 
-enum class MessageData : u_int16_t
+enum class MessageData : int
 {
     HOURS = 0,
     MINUTES = 1,

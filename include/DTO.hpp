@@ -8,19 +8,6 @@ struct Time
   int hour, minute, second;
 } time;
 
-struct State 
-{
-  // Logic state machine
-  LogicState lstate;
-
-  // Stepper
-  Time feeding_times[FEEDING_NUMS];
-  float revolution;
-
-  //Sensors
-  int capacity;
-} state;
-
 struct CommandMessage
 {
   unsigned long timestamp;
